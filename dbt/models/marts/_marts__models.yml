@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: dim_plans
+    columns:
+      - name: plan_id
+        data_tests: [unique, not_null]
+
+  - name: dim_customers
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+
+  - name: fct_invoices
+    columns:
+      - name: invoice_id
+        data_tests: [unique, not_null]
+
+  - name: fct_mrr
+    columns:
+      - name: movement
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [opening, new, expansion, contraction, churn, reactivation, retained]

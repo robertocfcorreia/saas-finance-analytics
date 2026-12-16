@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: stg_billing__plans
+    columns:
+      - name: plan_id
+        data_tests: [unique, not_null]
+      - name: billing_interval
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [monthly, annual]
+
+  - name: stg_billing__customers
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+
+  - name: stg_billing__subscriptions
+    columns:
+      - name: subscription_id
+        data_tests: [unique, not_null]
+      - name: customer_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_billing__customers')
+                field: customer_id
+      - name: plan_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_billing__plans')
+                field: plan_id
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [active, canceled, upgraded, downgraded]
+
+  - name: stg_billing__invoices
+    columns:
+      - name: invoice_id
+        data_tests: [unique, not_null]
+      - name: customer_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_billing__customers')
+                field: customer_id
+      - name: subscription_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_billing__subscriptions')
+                field: subscription_id
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [paid, open, void]
