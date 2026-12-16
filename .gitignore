@@ -224,3 +224,8 @@ __marimo__/
 __pycache__/
 data/raw/
 data/warehouse/
+
+# dbt
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/

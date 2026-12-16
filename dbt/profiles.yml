@@ -1,0 +1,7 @@
+fluxo:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../data/warehouse/fluxo.duckdb
+      threads: 1
