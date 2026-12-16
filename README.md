@@ -9,6 +9,7 @@ py -3.13 -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 python scripts/generate_billing.py
+python scripts/load_raw.py
 ```
 
 This writes four Stripe-like CSVs (plans, customers, subscriptions, invoices) to `data/raw/billing/` and prints a validation summary. The seed is fixed, so every run produces the same files. Raw data is git-ignored; regenerate it with the script.
