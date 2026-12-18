@@ -23,3 +23,8 @@ models:
           - accepted_values:
               arguments:
                 values: [opening, new, expansion, contraction, churn, reactivation, retained]
+
+  - name: dim_date
+    columns:
+      - name: date
+        data_tests: [unique, not_null]
